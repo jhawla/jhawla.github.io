@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -29,6 +29,7 @@
     <div class="nav-links">
       <a href="#research">Research</a>
       <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching &amp; schools</a>
       <a href="#code">Code</a>
       <a href="#contact">Contact</a>
     </div>
@@ -41,7 +42,7 @@
 
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">
+      <p class="eyebrow dots">
         <span>PhD student in cosmology</span>
         <span>CEA Paris-Saclay, IRFU/DPhP</span>
         <span>DESI collaboration</span>
@@ -55,9 +56,8 @@
         non-Gaussianity.
       </p>
 
-      <p class="hero-meta">
-        Python &nbsp;·&nbsp; JAX &nbsp;·&nbsp; numpyro &nbsp;·&nbsp; HEALPix
-        &nbsp;·&nbsp; multi-GPU at NERSC
+      <p class="hero-meta dots">
+        <span>Python</span><span>JAX</span><span>numpyro</span><span>HEALPix</span><span>multi-GPU at NERSC</span>
       </p>
 
       <div class="actions">
@@ -70,7 +70,7 @@
     <img class="portrait" src="assets/photo.jpg" alt="Jonathan Hawla">
   </div>
 
-  <p class="wrap hero-caption">
+  <p class="hero-caption">
     Background: a matter density field generated with the Lagrangian perturbation theory
     scheme used in this work.
   </p>
@@ -165,6 +165,14 @@
       <article class="entry">
         <div class="entry-date">Dec 2026</div>
         <div>
+          <h3>Spotlight talk<span class="tag">Talk</span></h3>
+          <p class="entry-venue">DESI collaboration meeting. Paris, France.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-date">Dec 2026</div>
+        <div>
           <h3>Galaxy clustering × CMB lensing at the field level<span class="tag">Talk</span></h3>
           <p class="entry-venue">GDR CoPhy Tools workshop, Observatoire de Paris. Paris, France.</p>
           <a class="pdf" href="files/Hawla_slides_GDR_CoPhy_Tools_2026.pdf">Slides (PDF)</a>
@@ -224,8 +232,13 @@
       </article>
 
     </div>
+  </div>
+</section>
 
-    <p class="label label-second">Teaching</p>
+<!-- ============================ TEACHING ============================ -->
+<section id="teaching">
+  <div class="wrap">
+    <p class="label">Teaching</p>
 
     <div class="entries">
       <article class="entry">
@@ -273,7 +286,7 @@
     <div class="cards">
 
       <article class="card">
-        <p class="card-meta">Thesis pipeline · Python and JAX · MIT licence</p>
+        <p class="card-meta">Thesis pipeline</p>
         <h3>thesis-desi-cmb-fli</h3>
         <p>
           Differentiable forward model and Bayesian inference pipeline for the joint
@@ -314,6 +327,7 @@
       <a href="https://github.com/jhawla"><b>GitHub</b><span>github.com/jhawla</span></a>
       <a href="https://orcid.org/0009-0003-9478-2794"><b>ORCID</b><span>0009-0003-9478-2794</span></a>
       <a href="https://www.linkedin.com/in/jonathan-hawla-758aa4245/"><b>LinkedIn</b><span>jonathan-hawla</span></a>
+      <a href="https://www.researchgate.net/profile/Jonathan-Hawla"><b>ResearchGate</b><span>Jonathan-Hawla</span></a>
     </div>
   </div>
 </section>
@@ -325,12 +339,15 @@
 </footer>
 
 <script>
-  const io = new IntersectionObserver((es) => {
-    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('section > .wrap > *').forEach(el => {
-    el.classList.add('reveal'); io.observe(el);
-  });
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { threshold: 0 });
+    document.querySelectorAll('section > .wrap > *').forEach(el => {
+      el.classList.add('reveal'); io.observe(el);
+    });
+  }
 
   const links = [...document.querySelectorAll('.nav-links a')];
   const spy = new IntersectionObserver((es) => {

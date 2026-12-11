@@ -99,7 +99,7 @@ a { color: inherit; }
   font-family: var(--mono);
   font-size: 0.76rem; letter-spacing: 0.09em;
   color: var(--dim); text-decoration: none;
-  padding: 0.35rem 0; position: relative;
+  padding: 0.35rem 0; position: relative; white-space: nowrap;
   transition: color 0.22s ease;
 }
 .nav-links a::after {
@@ -143,7 +143,15 @@ a { color: inherit; }
   color: var(--kappa); margin: 0 0 1.4rem;
   display: flex; flex-wrap: wrap; gap: 0.5rem 0.85rem;
 }
-.eyebrow span:not(:last-child)::after { content: " ·"; color: var(--dim); margin-left: 0.85rem; }
+.eyebrow { gap: 0.5rem 0; }
+
+/* Listes à points : chaque élément est insécable, et le point est placé
+   devant l'élément puis rogné quand celui-ci commence une ligne. */
+p.dots { display: flex; flex-wrap: wrap; margin-left: -1.7em; clip-path: inset(-1em -1em -1em 1.7em); }
+p.dots > span { white-space: nowrap; position: relative; padding-left: 1.7em; }
+p.dots > span::before {
+  content: "·"; position: absolute; left: 0; width: 1.7em; text-align: center; color: var(--dim);
+}
 
 h1 {
   font-family: var(--display);
@@ -163,7 +171,7 @@ h1 {
 
 .hero-meta {
   font-family: var(--mono); font-size: 0.78rem; color: var(--dim);
-  max-width: 46ch; margin: 0 0 2.2rem; line-height: 1.8;
+  max-width: 62ch; margin: 0 0 2.2rem; line-height: 1.8;
 }
 
 .portrait {
@@ -195,9 +203,10 @@ h1 {
 .btn-ghost:hover { background: rgba(255, 122, 24, 0.1); border-color: var(--kappa); }
 
 .hero-caption {
-  position: relative;
-  font-family: var(--mono); font-size: 0.68rem; color: var(--dim);
-  padding-bottom: 1.6rem; margin-top: -1rem; max-width: 60ch;
+  position: absolute; right: var(--gut); bottom: 0.9rem; margin: 0;
+  max-width: 44ch; text-align: right;
+  font-family: var(--mono); font-size: 0.6rem; line-height: 1.5; color: var(--dim);
+  opacity: 0.8;
 }
 
 /* ---------- sections -------------------------------------------------- */
@@ -311,7 +320,7 @@ p:last-child { margin-bottom: 0; }
 .card:hover { border-color: var(--line-hot); transform: translateY(-3px); }
 .card:hover::before { opacity: 1; }
 .card p { font-size: 0.96rem; color: #CFC8C0; }
-.card-meta {
+.card .card-meta {
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--dim); margin-bottom: 0.9rem;
 }
@@ -335,7 +344,7 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- contact ---------------------------------------------------- */
 
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
 .contact-grid a {
   font-family: var(--mono); font-size: 0.82rem; text-decoration: none;
   border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.25rem;
@@ -354,7 +363,7 @@ footer a { color: var(--dim); }
 
 /* ---------- reveal ------------------------------------------------------ */
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
 .reveal.seen { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
